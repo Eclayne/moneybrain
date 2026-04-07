@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Development Process — MoneyBrain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><div class="logo-mark">M</div><span>MoneyBrain</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="research.html" class="nav-link">Research</a>
+        <a href="domain.html" class="nav-link">Finance AI</a>
+        <a href="docs.html" class="nav-link">Docs</a>
+        <a href="process.html" class="nav-link active">Development</a>
+        <a href="testing.html" class="nav-link">Testing</a>
+      </div>
+      <a href="research.html" class="nav-cta">Launch App →</a>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">Deliverable 05</div>
+      <h1 class="page-h1">Development Process,<br/><em>Challenges & Solutions</em></h1>
+      <p class="page-lead">A detailed account of how MoneyBrain was designed and built — including every major obstacle encountered and how it was resolved.</p>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="content-section">
+    <div class="container">
+      <div class="section-label">System Architecture</div>
+      <h2 class="section-h2">How the system<br/><em>is structured</em></h2>
+      <div class="arch-diagram">
+        <div class="arch-node user-node"><div class="an-icon">👤</div><div class="an-label">User</div><div class="an-sub">Browser</div></div>
+        <div class="arch-arrow-col"><div class="arch-line-h"></div><div class="arch-label-sm">HTTP Request</div></div>
+        <div class="arch-node site-node"><div class="an-icon">🌐</div><div class="an-label">MoneyBrain</div><div class="an-sub">localhost:3000</div></div>
+        <div class="arch-arrow-col"><div class="arch-line-h"></div><div class="arch-label-sm">REST API</div></div>
+        <div class="arch-node allm-node"><div class="an-icon">⬡</div><div class="an-label">AnythingLLM</div><div class="an-sub">localhost:3001</div></div>
+        <div class="arch-arrow-col"><div class="arch-line-h"></div><div class="arch-label-sm">OpenAI API</div></div>
+        <div class="arch-node lm-node"><div class="an-icon">🤖</div><div class="an-label">LM Studio</div><div class="an-sub">localhost:1234</div></div>
+      </div>
+      <div class="arch-note">All components run locally on the same Windows machine. No external API calls or data transmission.</div>
+
+      <div class="tech-breakdown">
+        <div class="tb-card"><h4>AnythingLLM (Docker)</h4><p>Handles the full RAG pipeline — document ingestion, chunking, vector embedding, similarity search, and context retrieval. Exposes a REST API consumed by this website.</p></div>
+        <div class="tb-card"><h4>LM Studio</h4><p>Runs the large language model locally. Serves an OpenAI-compatible API that AnythingLLM calls for generation. Model: Llama 3.1 8B Instruct (lmstudio-community).</p></div>
+        <div class="tb-card"><h4>Docker Desktop</h4><p>Containerises AnythingLLM on Windows with WSL 2 backend. Uses a persistent volume at C:\AnythingLLM for data storage across restarts.</p></div>
+        <div class="tb-card"><h4>MoneyBrain Website</h4><p>6-page vanilla HTML/CSS/JS site. Communicates with AnythingLLM via the Fetch API using Bearer token authentication. Served locally with npx serve.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="content-section bg-off">
+    <div class="container">
+      <div class="section-label">Development Timeline</div>
+      <h2 class="section-h2">Build phases &<br/><em>milestones</em></h2>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-marker"><div class="tl-num">1</div></div>
+          <div class="tl-body">
+            <div class="tl-phase">Phase 1 — Planning</div>
+            <h3>Domain Selection & Requirements Analysis</h3>
+            <p>After reviewing all available domains (Medical, Education, Finance, Banking, Government, Service, Production), the <strong>Finance</strong> domain was selected due to the high volume of text-heavy documents professionals must process and the clear benefit AI analysis provides.</p>
+            <p>The project was scoped around <strong>investment research</strong> as the specific use case — a niche where RAG is especially powerful because answers must be sourced from specific documents rather than general knowledge.</p>
+            <div class="tl-outcome">Outcome: Finance domain selected, RAG-based architecture chosen, AnythingLLM + LM Studio stack selected.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-marker"><div class="tl-num">2</div></div>
+          <div class="tl-body">
+            <div class="tl-phase">Phase 2 — Infrastructure</div>
+            <h3>Docker & AnythingLLM Setup</h3>
+            <p>Docker Desktop was installed on Windows with WSL 2 backend enabled. AnythingLLM was deployed using the official Docker image with a persistent volume mount at <code>C:\AnythingLLM</code>.</p>
+            <p>LM Studio was installed and configured to serve an OpenAI-compatible local API. The connection between AnythingLLM and LM Studio was established using the <code>host.docker.internal</code> hostname.</p>
+            <div class="tl-outcome">Outcome: Full local AI stack operational. AnythingLLM accessible at localhost:3001.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-marker"><div class="tl-num">3</div></div>
+          <div class="tl-body">
+            <div class="tl-phase">Phase 3 — Model Configuration</div>
+            <h3>LLM Selection & Configuration</h3>
+            <p>Three models were evaluated: Mistral-7B-Instruct, Google Gemma-3-4B, and Llama-3.1-8B-Instruct. Mistral encountered Jinja template errors. Gemma was restricted by institutional policy. Llama 3.1 8B (lmstudio-community build) was selected as it included a corrected chat template and performed well on finance Q&A tasks.</p>
+            <p>Context window was set to 8192 tokens to support multi-document RAG queries without hitting token limits.</p>
+            <div class="tl-outcome">Outcome: Llama 3.1 8B deployed. Context set to 8192. RAG pipeline functional end-to-end.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-marker"><div class="tl-num">4</div></div>
+          <div class="tl-body">
+            <div class="tl-phase">Phase 4 — Frontend Development</div>
+            <h3>Website Design & Build</h3>
+            <p>A 6-page website was designed to satisfy all assignment deliverables: Home, Research (interactive chat), Finance AI (domain information), Documentation, Development Process, and Testing Results.</p>
+            <p>The design followed a clean fintech aesthetic using Instrument Serif and Geist typefaces. The chat interface communicates with AnythingLLM's REST API using Fetch with Bearer token authentication.</p>
+            <div class="tl-outcome">Outcome: Full 6-page website built. API integration complete. Live chat functional.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-marker"><div class="tl-num">5</div></div>
+          <div class="tl-body">
+            <div class="tl-phase">Phase 5 — Testing</div>
+            <h3>Evaluation & Refinement</h3>
+            <p>The system was tested using sample financial documents including an Apple Q3 earnings summary, a general investment guide, and sample financial news articles. Queries were evaluated for accuracy, relevance, source citation, and response quality.</p>
+            <p>Context window errors were encountered and resolved by increasing the token limit in LM Studio. CORS issues were resolved by serving the site through a local HTTP server rather than opening HTML files directly.</p>
+            <div class="tl-outcome">Outcome: System stable and functional. Testing results documented on the Testing page.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGES -->
+  <section class="content-section">
+    <div class="container">
+      <div class="section-label">Challenges & Solutions</div>
+      <h2 class="section-h2">What went wrong &<br/><em>how it was fixed</em></h2>
+      <div class="challenge-list">
+
+        <div class="challenge-card">
+          <div class="ch-header">
+            <span class="ch-badge problem">Challenge</span>
+            <h3>Mistral-7B Jinja Template Error</h3>
+          </div>
+          <p><strong>Problem:</strong> When Mistral-7B-Instruct was loaded in LM Studio and called via AnythingLLM, responses returned the error: <em>"Error rendering prompt with jinja template: Only user and assistant roles are supported."</em> This was caused by the model's metadata including a system role in its chat template that LM Studio's template renderer rejected.</p>
+          <div class="ch-solution">
+            <span class="ch-badge solution">Solution</span>
+            <p>Switched to the <strong>lmstudio-community</strong> build of Llama 3.1 8B Instruct, which includes a pre-corrected prompt template compatible with LM Studio's renderer. Also documented the fix (manually setting Prompt Format to "Mistral Instruct") for future reference.</p>
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="ch-header">
+            <span class="ch-badge problem">Challenge</span>
+            <h3>Context Window Token Limit Exceeded</h3>
+          </div>
+          <p><strong>Problem:</strong> After switching to Gemma-3-4B, queries returned: <em>"The number of tokens to keep from the initial prompt is greater than the context length (n_keep: 37952 >= n_ctx: 4096)."</em> AnythingLLM was attempting to pass 37,952 tokens of document context to a model configured with only a 4,096-token context window — too small for multi-document RAG.</p>
+          <div class="ch-solution">
+            <span class="ch-badge solution">Solution</span>
+            <p>Increased the context length in LM Studio's Local Server settings from 4096 to <strong>8192 tokens</strong>. Also matched the context window setting in AnythingLLM workspace settings. This resolved the error immediately.</p>
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="ch-header">
+            <span class="ch-badge problem">Challenge</span>
+            <h3>CORS Errors When Opening HTML Directly</h3>
+          </div>
+          <p><strong>Problem:</strong> Opening index.html directly in the browser (via the file:// protocol) caused all API calls to AnythingLLM to fail with CORS policy errors. Browsers block cross-origin requests from file:// origins to localhost servers.</p>
+          <div class="ch-solution">
+            <span class="ch-badge solution">Solution</span>
+            <p>Served the website through a local HTTP server using <code>npx serve .</code>, making the site accessible at <strong>http://localhost:3000</strong>. This satisfies browser same-origin requirements and allows API calls to localhost:3001 to succeed.</p>
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="ch-header">
+            <span class="ch-badge problem">Challenge</span>
+            <h3>rmdir Command Fails in PowerShell</h3>
+          </div>
+          <p><strong>Problem:</strong> The standard <code>rmdir /s /q</code> command (from Command Prompt) does not work in PowerShell, returning: <em>"A positional parameter cannot be found that accepts argument '/q'."</em> This prevented resetting the AnythingLLM storage directory.</p>
+          <div class="ch-solution">
+            <span class="ch-badge solution">Solution</span>
+            <p>Used PowerShell-native commands instead: <code>Remove-Item -Recurse -Force C:\AnythingLLM</code> followed by <code>New-Item -ItemType Directory -Path C:\AnythingLLM</code>. These achieve the same result using proper PowerShell syntax.</p>
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="ch-header">
+            <span class="ch-badge problem">Challenge</span>
+            <h3>Workspace Slug Mismatch</h3>
+          </div>
+          <p><strong>Problem:</strong> The MoneyBrain website was pre-configured with workspace slug <code>finance</code>, but the actual AnythingLLM workspace was named "My-Workspace" with slug <code>my-workspace</code>. All chat API calls returned HTTP 400 errors.</p>
+          <div class="ch-solution">
+            <span class="ch-badge solution">Solution</span>
+            <p>Made the workspace slug user-configurable in the sidebar. Users now enter their own slug on the Research page. The value is persisted in localStorage so it does not need to be re-entered on each visit. Default value updated to <code>my-workspace</code>.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container cta-inner">
+      <h2>See how it performed</h2>
+      <p>View the testing strategy, evaluation criteria, and results for MoneyBrain.</p>
+      <a href="testing.html" class="btn-primary">View Testing Results →</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left"><div class="logo"><div class="logo-mark">M</div><span>MoneyBrain</span></div><p>AI Investment Research Assistant</p></div>
+      <nav class="footer-nav"><a href="index.html">Home</a><a href="research.html">Research</a><a href="domain.html">Finance AI</a><a href="docs.html">Docs</a><a href="process.html">Development</a><a href="testing.html">Testing</a></nav>
+      <p class="footer-copy">© 2026 MoneyBrain · ITT401 Intelligent Systems · University of the Commonwealth Caribbean</p>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Research — MoneyBrain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="app-page">
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><div class="logo-mark">M</div><span>MoneyBrain</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="research.html" class="nav-link active">Research</a>
+        <a href="domain.html" class="nav-link">Finance AI</a>
+        <a href="docs.html" class="nav-link">Docs</a>
+        <a href="process.html" class="nav-link">Development</a>
+        <a href="testing.html" class="nav-link">Testing</a>
+      </div>
+      <div style="width:110px"></div>
+    </div>
+  </nav>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+
+      <div class="sb-block">
+        <div class="sb-label">Connection Status</div>
+        <div class="conn-row">
+          <span class="conn-dot" id="connDot"></span>
+          <span class="conn-text" id="connText">Not connected</span>
+        </div>
+        <p class="sb-hint">AnythingLLM must be running at <code>localhost:3001</code></p>
+      </div>
+
+      <div class="sb-block">
+        <div class="sb-label">Configuration</div>
+        <label class="sb-lbl">API Key</label>
+        <input class="sb-input" id="apiKeyInput" type="password" placeholder="Paste your API key here"/>
+        <label class="sb-lbl">Workspace Slug</label>
+        <input class="sb-input" id="workspaceInput" placeholder="e.g. my-workspace" value="my-workspace"/>
+        <button class="sb-btn" id="connectBtn">Connect to AnythingLLM</button>
+        <p class="sb-hint">Get API key: Settings → API Keys in AnythingLLM</p>
+      </div>
+
+      <div class="sb-block">
+        <div class="sb-label">Quick Research Prompts</div>
+        <div class="qp-list">
+          <button class="qp" data-prompt="Summarize the key financial highlights and metrics from the uploaded documents.">📊 Summarize financials</button>
+          <button class="qp" data-prompt="What are the main risks and challenges mentioned in these documents?">⚠️ Key risks identified</button>
+          <button class="qp" data-prompt="What is the revenue growth trend shown across the reports?">📈 Revenue trend analysis</button>
+          <button class="qp" data-prompt="What investment opportunities or buy/sell signals are highlighted?">💡 Investment opportunities</button>
+          <button class="qp" data-prompt="What does management say about future guidance and business outlook?">🔭 Management guidance</button>
+          <button class="qp" data-prompt="Compare any companies, sectors, or time periods mentioned in the documents.">🔄 Compare & contrast</button>
+          <button class="qp" data-prompt="What are the key financial ratios or metrics mentioned (P/E, EPS, margins)?">🔢 Key financial ratios</button>
+          <button class="qp" data-prompt="Summarize any regulatory, compliance or legal issues mentioned.">⚖️ Regulatory issues</button>
+        </div>
+      </div>
+
+      <div class="sb-block">
+        <div class="sb-label">Supported Document Types</div>
+        <div class="doc-types">
+          <span class="doc-chip">PDF</span><span class="doc-chip">DOCX</span><span class="doc-chip">TXT</span>
+          <span class="doc-chip">MD</span><span class="doc-chip">CSV</span><span class="doc-chip">HTML</span>
+        </div>
+        <p class="sb-hint">Upload documents in AnythingLLM at <code>localhost:3001</code> first.</p>
+      </div>
+
+    </aside>
+
+    <main class="chat-main">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <h1 class="chat-title">Investment Research Assistant</h1>
+          <p class="chat-sub">Deliverable 2 — Interactive GPT Interface &nbsp;·&nbsp; Ask questions about your uploaded financial documents</p>
+        </div>
+        <div class="chat-header-right">
+          <a href="docs.html" class="header-link">Need help? Read the docs →</a>
+          <button class="clear-btn" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="messages" id="chatMessages">
+        <div class="msg ai-msg">
+          <div class="msg-avi ai-avi">M</div>
+          <div class="msg-content">
+            <div class="msg-name">MoneyBrain</div>
+            <div class="bubble ai-bubble">
+              <p>Welcome to <strong>MoneyBrain</strong> — your AI investment research assistant.</p>
+              <p>I'm connected to AnythingLLM and can answer questions about any financial documents you've uploaded there. Here's how to get started:</p>
+              <ol>
+                <li>Make sure <strong>AnythingLLM is running</strong> at <code>localhost:3001</code></li>
+                <li>Enter your <strong>API key</strong> and <strong>workspace slug</strong> in the sidebar</li>
+                <li>Click <strong>Connect to AnythingLLM</strong></li>
+                <li>Upload financial documents in AnythingLLM (PDFs, reports, news articles)</li>
+                <li>Ask me anything about them below!</li>
+              </ol>
+              <p>Not sure where to start? Try one of the <strong>Quick Research Prompts</strong> in the sidebar, or <a href="docs.html">read the documentation</a> for guidance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="disclaimer-bar">⚠️ MoneyBrain is for research purposes only — not financial advice. Verify all information against source documents.</div>
+        <div class="input-row">
+          <textarea id="chatInput" class="chat-ta" rows="1" placeholder="Ask about your financial documents... e.g. 'What is the revenue trend in the Q3 report?'"></textarea>
+          <button id="sendBtn" class="send-btn" title="Send message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

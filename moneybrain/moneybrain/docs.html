@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Documentation — MoneyBrain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="docs-page">
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><div class="logo-mark">M</div><span>MoneyBrain</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="research.html" class="nav-link">Research</a>
+        <a href="domain.html" class="nav-link">Finance AI</a>
+        <a href="docs.html" class="nav-link active">Docs</a>
+        <a href="process.html" class="nav-link">Development</a>
+        <a href="testing.html" class="nav-link">Testing</a>
+      </div>
+      <a href="research.html" class="nav-cta">Launch App →</a>
+    </div>
+  </nav>
+
+  <div class="docs-shell">
+
+    <!-- DOCS SIDEBAR -->
+    <aside class="docs-nav">
+      <div class="docs-nav-label">Documentation</div>
+      <a href="#overview" class="docs-link active">Overview</a>
+      <a href="#prerequisites" class="docs-link">Prerequisites</a>
+      <a href="#setup" class="docs-link">Setup Guide</a>
+      <a href="#uploading" class="docs-link">Uploading Documents</a>
+      <a href="#querying" class="docs-link">Asking Questions</a>
+      <a href="#tips" class="docs-link">Best Practices</a>
+      <a href="#prompts" class="docs-link">Example Prompts</a>
+      <a href="#limitations" class="docs-link">Limitations</a>
+      <a href="#troubleshooting" class="docs-link">Troubleshooting</a>
+    </aside>
+
+    <!-- DOCS CONTENT -->
+    <main class="docs-content">
+
+      <div class="docs-breadcrumb">Deliverable 04 — Documentation</div>
+      <h1 class="docs-h1">MoneyBrain Documentation</h1>
+      <p class="docs-lead">Everything you need to use MoneyBrain effectively for investment research.</p>
+
+      <hr class="docs-hr"/>
+
+      <section id="overview">
+        <h2 class="docs-h2">Overview</h2>
+        <p>MoneyBrain is an AI-powered investment research assistant built on top of <strong>AnythingLLM</strong> and <strong>LM Studio</strong>. It uses Retrieval-Augmented Generation (RAG) to answer questions specifically from financial documents you upload — rather than drawing on general internet knowledge.</p>
+        <p>This means every answer MoneyBrain gives is grounded in your actual documents, with source citations included. It will not make up financial figures or speculate beyond what your documents contain.</p>
+        <div class="info-box">
+          <strong>🧠 What is RAG?</strong> Retrieval-Augmented Generation first searches your documents for relevant passages, then passes them to the language model along with your question. The model generates an answer based only on the retrieved content — not its general training data. This makes answers accurate and traceable.
+        </div>
+      </section>
+
+      <section id="prerequisites">
+        <h2 class="docs-h2">Prerequisites</h2>
+        <p>Before using MoneyBrain, you need the following installed and running:</p>
+        <div class="req-table">
+          <div class="req-row header"><span>Requirement</span><span>Details</span><span>Status check</span></div>
+          <div class="req-row"><span><strong>Docker Desktop</strong></span><span>Running on Windows with WSL 2</span><span><code>docker ps</code></span></div>
+          <div class="req-row"><span><strong>AnythingLLM</strong></span><span>Container running at localhost:3001</span><span>Visit localhost:3001</span></div>
+          <div class="req-row"><span><strong>LM Studio</strong></span><span>Local server running at localhost:1234</span><span>Visit localhost:1234/v1/models</span></div>
+          <div class="req-row"><span><strong>A loaded model</strong></span><span>LLM loaded in LM Studio (e.g. Llama 3.1)</span><span>LM Studio → Local Server tab</span></div>
+          <div class="req-row"><span><strong>AnythingLLM API Key</strong></span><span>Generated in AnythingLLM settings</span><span>Settings → API Keys</span></div>
+        </div>
+      </section>
+
+      <section id="setup">
+        <h2 class="docs-h2">Setup Guide</h2>
+        <p>Follow these steps to connect MoneyBrain to your AnythingLLM instance:</p>
+
+        <div class="step-block">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Start all required services</h3>
+            <p>Open PowerShell and run:</p>
+            <div class="code-block">docker start anythingllm</div>
+            <p>Then open LM Studio, go to the <strong>Local Server</strong> tab, select your model, and click <strong>Start Server</strong>.</p>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Get your AnythingLLM API key</h3>
+            <p>In AnythingLLM (<code>localhost:3001</code>):</p>
+            <ol class="docs-ol">
+              <li>Click the <strong>Settings</strong> icon (⚙️) in the bottom-left</li>
+              <li>Navigate to <strong>Security → API Keys</strong></li>
+              <li>Click <strong>Generate New API Key</strong></li>
+              <li>Copy the key — it only shows once</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Find your workspace slug</h3>
+            <p>In AnythingLLM, click the <strong>⚙️ settings icon</strong> next to your workspace name. The slug is the lowercase, hyphenated version of your workspace name (e.g., "My-Workspace" → <code>my-workspace</code>).</p>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Run this website via local server</h3>
+            <p>To avoid browser CORS restrictions, serve this site with:</p>
+            <div class="code-block">npx serve .</div>
+            <p>Then open <strong>http://localhost:3000</strong> in your browser.</p>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Connect in the Research page</h3>
+            <p>Go to the <a href="research.html">Research page</a>, paste your API key and workspace slug into the sidebar, then click <strong>Connect to AnythingLLM</strong>. The status indicator will turn green when connected.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="uploading">
+        <h2 class="docs-h2">Uploading Documents</h2>
+        <p>Documents are uploaded directly inside AnythingLLM — not through this website. Here's how:</p>
+        <ol class="docs-ol">
+          <li>Open AnythingLLM at <code>localhost:3001</code></li>
+          <li>Click into your workspace</li>
+          <li>Click the <strong>Upload Document</strong> (📎) button</li>
+          <li>Select your financial documents (PDF, DOCX, TXT, etc.)</li>
+          <li>Click <strong>Move to Workspace</strong></li>
+          <li>Click <strong>Save and Embed</strong> — wait for processing to complete</li>
+        </ol>
+        <div class="info-box">
+          <strong>💡 Tip:</strong> For best results, upload clean, text-based PDFs rather than scanned images. Scanned documents require OCR and may produce less accurate results.
+        </div>
+        <h3 class="docs-h3">Recommended document types for Finance</h3>
+        <ul class="docs-ul">
+          <li><strong>Earnings reports</strong> — PDF or DOCX from investor relations pages</li>
+          <li><strong>News articles</strong> — Copy and paste as .txt files</li>
+          <li><strong>SEC filings</strong> — Download 10-K or 10-Q from SEC EDGAR</li>
+          <li><strong>Analyst reports</strong> — PDF format from research platforms</li>
+          <li><strong>Investment guides</strong> — Any text-based reference material</li>
+        </ul>
+      </section>
+
+      <section id="querying">
+        <h2 class="docs-h2">Asking Questions</h2>
+        <p>Once connected and documents are embedded, type your question in the chat box on the <a href="research.html">Research page</a> and press <strong>Enter</strong> or click the send button.</p>
+        <p>MoneyBrain will search your documents for relevant passages, then generate an answer based on what it finds. Each response includes source citations showing which document(s) were used.</p>
+        <div class="info-box warn-box">
+          <strong>⚠️ Important:</strong> If MoneyBrain says it cannot find information, it means the answer is not in your uploaded documents. Upload more relevant documents and try again.
+        </div>
+      </section>
+
+      <section id="tips">
+        <h2 class="docs-h2">Best Practices</h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-icon">✅</div>
+            <h4>Be specific</h4>
+            <p>Instead of "tell me about Apple", ask "What was Apple's gross margin in Q3 2024 according to the earnings report?"</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">✅</div>
+            <h4>Reference the document</h4>
+            <p>Mention the document name if you uploaded multiple: "Based on the Reuters article, what are analysts saying about..."</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">✅</div>
+            <h4>Ask for comparisons</h4>
+            <p>Upload multiple reports and ask: "Compare the revenue growth of Apple and Microsoft from their Q3 reports."</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">✅</div>
+            <h4>Follow up</h4>
+            <p>Ask follow-up questions in the same session. MoneyBrain retains context: "You mentioned services grew 14% — what drove that?"</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">❌</div>
+            <h4>Don't ask for real-time data</h4>
+            <p>MoneyBrain only knows what's in your documents. It cannot retrieve live stock prices or breaking news.</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">❌</div>
+            <h4>Don't treat it as advice</h4>
+            <p>MoneyBrain provides information, not recommendations. Never make financial decisions based solely on its responses.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="prompts">
+        <h2 class="docs-h2">Example Prompts</h2>
+        <p>Here are effective prompts across different research tasks:</p>
+        <div class="prompt-list">
+          <div class="prompt-item"><div class="prompt-tag">Earnings</div><code>Summarize the key financial metrics from the Q3 2024 earnings report including revenue, EPS, and guidance.</code></div>
+          <div class="prompt-item"><div class="prompt-tag">Risk</div><code>What are the top 3 business risks mentioned in this company's annual filing?</code></div>
+          <div class="prompt-item"><div class="prompt-tag">Trend</div><code>How has gross margin changed over the last 4 quarters based on the uploaded reports?</code></div>
+          <div class="prompt-item"><div class="prompt-tag">Compare</div><code>Compare the revenue growth rates of the two companies in the uploaded reports.</code></div>
+          <div class="prompt-item"><div class="prompt-tag">News</div><code>What is the overall market sentiment toward this stock based on the news articles I uploaded?</code></div>
+          <div class="prompt-item"><div class="prompt-tag">Strategy</div><code>Based on the investment guide, what valuation method is recommended for a high-growth SaaS company?</code></div>
+          <div class="prompt-item"><div class="prompt-tag">Summary</div><code>Give me a brief executive summary of all the documents in this workspace.</code></div>
+          <div class="prompt-item"><div class="prompt-tag">Guidance</div><code>What forward guidance did management provide for next quarter and what assumptions are they making?</code></div>
+        </div>
+      </section>
+
+      <section id="limitations">
+        <h2 class="docs-h2">Capabilities & Limitations</h2>
+        <div class="limits-table">
+          <div class="limits-row header"><span>MoneyBrain CAN</span><span>MoneyBrain CANNOT</span></div>
+          <div class="limits-row"><span>✅ Answer questions from uploaded documents</span><span>❌ Access live stock prices or real-time data</span></div>
+          <div class="limits-row"><span>✅ Compare data across multiple documents</span><span>❌ Browse the internet or fetch external sources</span></div>
+          <div class="limits-row"><span>✅ Cite the source of every answer</span><span>❌ Make financial recommendations or predictions</span></div>
+          <div class="limits-row"><span>✅ Summarise long documents quickly</span><span>❌ Guarantee 100% accuracy — always verify</span></div>
+          <div class="limits-row"><span>✅ Handle follow-up questions in context</span><span>❌ Process scanned image-only PDFs without OCR</span></div>
+          <div class="limits-row"><span>✅ Identify risks and opportunities from text</span><span>❌ Replace a professional financial advisor</span></div>
+        </div>
+      </section>
+
+      <section id="troubleshooting">
+        <h2 class="docs-h2">Troubleshooting</h2>
+        <div class="trouble-list">
+          <div class="trouble-item">
+            <h4>❌ "Cannot reach AnythingLLM"</h4>
+            <p>Run <code>docker start anythingllm</code> in PowerShell. Then visit <code>localhost:3001</code> to confirm it's running.</p>
+          </div>
+          <div class="trouble-item">
+            <h4>❌ "Auth failed — check API key"</h4>
+            <p>Your API key is incorrect or expired. Go to AnythingLLM → Settings → API Keys and generate a new one.</p>
+          </div>
+          <div class="trouble-item">
+            <h4>❌ "HTTP 400 — workspace not found"</h4>
+            <p>Check your workspace slug. It must match exactly (lowercase, hyphens). Find it in the workspace settings inside AnythingLLM.</p>
+          </div>
+          <div class="trouble-item">
+            <h4>❌ "No models found" in AnythingLLM settings</h4>
+            <p>Open LM Studio, go to Local Server, load your model, and click Start Server before connecting.</p>
+          </div>
+          <div class="trouble-item">
+            <h4>❌ MoneyBrain says it can't find information</h4>
+            <p>The document containing that information hasn't been uploaded or embedded yet. Add more documents in AnythingLLM and re-embed them.</p>
+          </div>
+          <div class="trouble-item">
+            <h4>❌ Context window error (token limit exceeded)</h4>
+            <p>In LM Studio, increase the context length to 8192 or 16384. In AnythingLLM workspace settings, reduce the number of context documents retrieved.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left"><div class="logo"><div class="logo-mark">M</div><span>MoneyBrain</span></div><p>AI Investment Research Assistant</p></div>
+      <nav class="footer-nav"><a href="index.html">Home</a><a href="research.html">Research</a><a href="domain.html">Finance AI</a><a href="docs.html">Docs</a><a href="process.html">Development</a><a href="testing.html">Testing</a></nav>
+      <p class="footer-copy">© 2026 MoneyBrain · ITT401 Intelligent Systems · University of the Commonwealth Caribbean</p>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

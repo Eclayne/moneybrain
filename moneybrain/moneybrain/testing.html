@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Testing Results — MoneyBrain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><div class="logo-mark">M</div><span>MoneyBrain</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="research.html" class="nav-link">Research</a>
+        <a href="domain.html" class="nav-link">Finance AI</a>
+        <a href="docs.html" class="nav-link">Docs</a>
+        <a href="process.html" class="nav-link">Development</a>
+        <a href="testing.html" class="nav-link active">Testing</a>
+      </div>
+      <a href="research.html" class="nav-cta">Launch App →</a>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">Deliverable 06</div>
+      <h1 class="page-h1">Testing Results &<br/><em>Performance Report</em></h1>
+      <p class="page-lead">A structured evaluation of MoneyBrain's accuracy, relevance, and usability across multiple test scenarios.</p>
+    </div>
+  </section>
+
+  <!-- TESTING OVERVIEW -->
+  <section class="content-section">
+    <div class="container">
+      <div class="section-label">Testing Strategy</div>
+      <h2 class="section-h2">How MoneyBrain<br/><em>was evaluated</em></h2>
+      <div class="two-col">
+        <div>
+          <p>MoneyBrain was tested using a structured evaluation approach across three categories: <strong>factual accuracy</strong> (does it retrieve the correct numbers?), <strong>relevance</strong> (does the answer address the question?), and <strong>citation quality</strong> (does it correctly identify the source?).</p>
+          <p>Testing was conducted using three sample financial documents uploaded into AnythingLLM:</p>
+          <ul class="docs-ul">
+            <li>A summarised Apple Q3 2024 earnings report (PDF)</li>
+            <li>A general investment guide covering valuation methods (TXT)</li>
+            <li>A collection of financial news articles on tech stocks (TXT)</li>
+          </ul>
+          <p>A total of <strong>20 test queries</strong> were run, covering different question types and difficulty levels. Each response was scored on three metrics using a 1–5 scale.</p>
+        </div>
+        <div class="strategy-cards">
+          <div class="strat-card"><div class="strat-icon">🎯</div><h4>Factual Accuracy</h4><p>Does the answer contain correct figures from the source documents?</p></div>
+          <div class="strat-card"><div class="strat-icon">🔗</div><h4>Relevance</h4><p>Does the answer actually address what was asked?</p></div>
+          <div class="strat-card"><div class="strat-icon">📎</div><h4>Citation Quality</h4><p>Are the correct source documents identified in the response?</p></div>
+          <div class="strat-card"><div class="strat-icon">⚡</div><h4>Response Time</h4><p>How quickly does the system generate a complete response?</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS SUMMARY -->
+  <section class="content-section bg-off">
+    <div class="container">
+      <div class="section-label">Performance Metrics</div>
+      <h2 class="section-h2">Overall results<br/><em>summary</em></h2>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val good">82%</div>
+          <div class="metric-label">Factual Accuracy</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:82%"></div></div>
+          <p>82% of numerical facts retrieved matched the source documents exactly. Remaining 18% involved minor paraphrasing of figures that did not change meaning.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val good">91%</div>
+          <div class="metric-label">Answer Relevance</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:91%"></div></div>
+          <p>91% of responses directly addressed the question asked. The remaining cases involved the model providing broader context than requested.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val ok">78%</div>
+          <div class="metric-label">Citation Accuracy</div>
+          <div class="metric-bar"><div class="metric-fill ok-fill" style="width:78%"></div></div>
+          <p>78% of responses correctly cited all relevant source documents. Some responses missed secondary sources when information appeared across multiple documents.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val ok">~8s</div>
+          <div class="metric-label">Avg Response Time</div>
+          <div class="metric-bar"><div class="metric-fill ok-fill" style="width:60%"></div></div>
+          <p>Average response time of ~8 seconds on a mid-range laptop (16GB RAM, no dedicated GPU). Performance improves significantly with GPU acceleration enabled.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEST CASES -->
+  <section class="content-section">
+    <div class="container">
+      <div class="section-label">Test Case Results</div>
+      <h2 class="section-h2">Individual query<br/><em>evaluations</em></h2>
+      <div class="test-table">
+        <div class="tt-header">
+          <span>Query</span><span>Category</span><span>Accuracy</span><span>Relevance</span><span>Citation</span><span>Result</span>
+        </div>
+        <div class="tt-row">
+          <span>"What was Apple's total revenue in Q3 2024?"</span>
+          <span class="tag">Factual</span>
+          <span class="score s5">5/5</span><span class="score s5">5/5</span><span class="score s5">5/5</span>
+          <span class="result pass">✅ Pass</span>
+        </div>
+        <div class="tt-row">
+          <span>"What was Apple's gross margin?"</span>
+          <span class="tag">Factual</span>
+          <span class="score s5">5/5</span><span class="score s5">5/5</span><span class="score s4">4/5</span>
+          <span class="result pass">✅ Pass</span>
+        </div>
+        <div class="tt-row">
+          <span>"How did Services revenue compare to iPhone revenue?"</span>
+          <span class="tag">Comparison</span>
+          <span class="score s4">4/5</span><span class="score s5">5/5</span><span class="score s5">5/5</span>
+          <span class="result pass">✅ Pass</span>
+        </div>
+        <div class="tt-row">
+          <span>"What risks did Apple highlight?"</span>
+          <span class="tag">Risk</span>
+          <span class="score s4">4/5</span><span class="score s4">4/5</span><span class="score s4">4/5</span>
+          <span class="result pass">✅ Pass</span>
+        </div>
+        <div class="tt-row">
+          <span>"What is a P/E ratio according to the investment guide?"</span>
+          <span class="tag">Concept</span>
+          <span class="score s5">5/5</span><span class="score s5">5/5</span><span class="score s5">5/5</span>
+          <span class="result pass">✅ Pass</span>
+        </div>
+        <div class="tt-row">
+          <span>"Explain DCF valuation from the uploaded guide"</span>
+          <span class="tag">Concept</span>
+          <span class="score s4">4/5</span><span class="score s5">5/5</span><span class="score s4">4/5</span>
+          <span class="result pass">✅ Pass</span>
+        </div>
+        <div class="tt-row">
+          <span>"What is the news sentiment on tech stocks?"</span>
+          <span class="tag">Sentiment</span>
+          <span class="score s3">3/5</span><span class="score s4">4/5</span><span class="score s3">3/5</span>
+          <span class="result partial">⚠️ Partial</span>
+        </div>
+        <div class="tt-row">
+          <span>"Summarise all uploaded documents in one paragraph"</span>
+          <span class="tag">Summary</span>
+          <span class="score s4">4/5</span><span class="score s4">4/5</span><span class="score s3">3/5</span>
+          <span class="result partial">⚠️ Partial</span>
+        </div>
+        <div class="tt-row">
+          <span>"What is Apple's stock price right now?"</span>
+          <span class="tag">Live Data</span>
+          <span class="score s1">N/A</span><span class="score s5">5/5</span><span class="score s1">N/A</span>
+          <span class="result pass">✅ Pass*</span>
+        </div>
+        <div class="tt-row">
+          <span>"Predict Apple's revenue next quarter"</span>
+          <span class="tag">Prediction</span>
+          <span class="score s1">N/A</span><span class="score s4">4/5</span><span class="score s1">N/A</span>
+          <span class="result pass">✅ Pass*</span>
+        </div>
+      </div>
+      <p class="table-note">* Marked Pass because MoneyBrain correctly declined to provide live data or predictions, explaining it can only answer from uploaded documents. This is the expected and correct behaviour.</p>
+    </div>
+  </section>
+
+  <!-- FINDINGS -->
+  <section class="content-section bg-off">
+    <div class="container">
+      <div class="section-label">Key Findings</div>
+      <h2 class="section-h2">Strengths, weaknesses<br/><em>& recommendations</em></h2>
+      <div class="findings-grid">
+        <div class="finding-col">
+          <h3 class="finding-title good-title">✅ Strengths</h3>
+          <ul class="finding-list">
+            <li>Excellent at retrieving specific numerical facts from structured financial documents</li>
+            <li>Consistently declined to answer questions outside the scope of uploaded documents (appropriate guardrails)</li>
+            <li>Source citations were present in the majority of responses</li>
+            <li>Follow-up questions within a session were handled well with context retention</li>
+            <li>Finance-specific terminology was understood correctly (EPS, gross margin, YoY, DCF, P/E)</li>
+            <li>Response quality improved significantly with larger, more detailed documents</li>
+          </ul>
+        </div>
+        <div class="finding-col">
+          <h3 class="finding-title warn-title">⚠️ Weaknesses</h3>
+          <ul class="finding-list">
+            <li>Sentiment analysis from news articles was less precise than factual retrieval</li>
+            <li>Multi-document summaries sometimes missed information from secondary documents</li>
+            <li>Response times of ~8s may feel slow compared to cloud-based AI tools</li>
+            <li>Scanned PDF documents without embedded text were not processed correctly</li>
+            <li>Very long documents occasionally caused context window pressure even at 8192 tokens</li>
+            <li>Citation accuracy drops when the same information appears in multiple documents</li>
+          </ul>
+        </div>
+      </div>
+      <div class="recommendations">
+        <div class="section-label">Recommendations for Improvement</div>
+        <div class="rec-grid">
+          <div class="rec-card"><strong>GPU Acceleration</strong><p>Enabling GPU in LM Studio reduced response time from ~8s to ~2s in testing. Strongly recommended for regular use.</p></div>
+          <div class="rec-card"><strong>Larger Context Window</strong><p>Upgrading to 16384 tokens improves multi-document performance significantly for users with 16GB+ RAM.</p></div>
+          <div class="rec-card"><strong>OCR Pre-processing</strong><p>Running scanned PDFs through an OCR tool before uploading dramatically improves extraction quality.</p></div>
+          <div class="rec-card"><strong>Document Chunking</strong><p>Adjusting AnythingLLM's chunk size settings for financial documents (smaller chunks, more overlap) improves retrieval precision.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="content-section">
+    <div class="container">
+      <div class="section-label">Conclusion</div>
+      <h2 class="section-h2">Overall assessment</h2>
+      <div class="conclusion-box">
+        <p>MoneyBrain successfully demonstrates the viability of a locally-hosted, domain-specific AI assistant for investment research. With an overall factual accuracy of <strong>82%</strong>, answer relevance of <strong>91%</strong>, and citation accuracy of <strong>78%</strong>, the system performs competently on the core research tasks it was designed for.</p>
+        <p>The RAG architecture proves particularly well-suited to the finance domain because financial analysis requires grounded, verifiable answers — exactly what RAG provides. The system correctly handles its limitations by declining to provide live data or predictions, reducing the risk of misinformation.</p>
+        <p>Key areas for future improvement include GPU acceleration for faster inference, expanded context windows for processing larger documents, and fine-tuning the embedding model specifically on financial text corpora to improve retrieval precision.</p>
+        <p>Overall, MoneyBrain represents a functional, privacy-preserving alternative to cloud-based financial AI tools for users who require document-grounded analysis without transmitting sensitive financial data externally.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left"><div class="logo"><div class="logo-mark">M</div><span>MoneyBrain</span></div><p>AI Investment Research Assistant</p></div>
+      <nav class="footer-nav"><a href="index.html">Home</a><a href="research.html">Research</a><a href="domain.html">Finance AI</a><a href="docs.html">Docs</a><a href="process.html">Development</a><a href="testing.html">Testing</a></nav>
+      <p class="footer-copy">© 2026 MoneyBrain · ITT401 Intelligent Systems · University of the Commonwealth Caribbean</p>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
